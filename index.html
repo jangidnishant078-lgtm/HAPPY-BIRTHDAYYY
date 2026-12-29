@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 18th Birthday Aisha | From Nishant ♥</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,400;1,700&family=Sacramento&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: { 300: '#fde047', 400: '#facc15', 500: '#eab308', 600: '#ca8a04' },
+                        rose: { 400: '#fb7185', 500: '#f43f5e', 600: '#e11d48', 900: '#881337' },
+                        violet: { 400: '#a78bfa', 600: '#7c3aed', 900: '#4c1d95' }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        handwriting: ['Great Vibes', 'cursive'],
+                        casual: ['Dancing Script', 'cursive'],
+                        romantic: ['Caveat', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS Styles -->
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.95); }
+        ::-webkit-scrollbar-thumb { background: #f43f5e; border-radius: 9999px; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+
+        /* Dramatic Portal Wipe Transition */
+        #portalOverlay {
+            pointer-events: none;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0;
+            transform: scale(0.85);
+        }
+
+        #portalOverlay.active {
+            pointer-events: auto;
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .page-enter-active {
+            animation: zoomPortalIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes zoomPortalIn {
+            0% { opacity: 0; transform: scale(0.9) translateY(15px); filter: blur(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0px); }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        .animate-float { animation: floatSlow 4s ease-in-out infinite; }
+
+        .glow-button {
+            box-shadow: 0 0 20px rgba(244, 63, 94, 0.5);
+            transition: all 0.3s ease;
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 35px rgba(244, 63, 94, 0.85);
+            transform: translateY(-2px);
+        }
+
+        .trail-particle {
+            pointer-events: none;
+            position: fixed;
+            animation: fadeAndRise 1.2s forwards linear;
+            z-index: 9999;
+        }
+        @keyframes fadeAndRise {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -60px) scale(0.2); }
+        }
+
+        /* Handwritten Letter Formatting Fix */
+        .letter-paper {
+            background-color: #fefae0;
+            background-image: radial-gradient(#e9d8a6 1.2px, transparent 0);
+            background-size: 20px 20px;
+            color: #1e293b;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            white-space: pre-line;
+        }
+
+        .shayari-box {
+            background: rgba(244, 63, 94, 0.12);
+            border-left: 4px solid #fb7185;
+            padding: 12px 16px;
+            border-radius: 0 12px 12px 0;
+            font-family: 'Caveat', cursive;
+        }
+    </style>
+</head>
+<body id="appBody" class="bg-slate-950 text-slate-100 font-sans h-full min-h-screen overflow-x-hidden selection:bg-rose-500 selection:text-white transition-colors duration-700">
+
+    <!-- Background Sparkle Canvas -->
+    <canvas id="bgParticleCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- Full-Screen Dynamic Page Transition Portal Overlay -->
+    <div id="portalOverlay" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-2xl flex flex-col items-center justify-center pointer-events-none">
+        <div class="relative flex items-center justify-center">
+            <div class="w-28 h-28 rounded-full border-4 border-rose-500 border-t-transparent animate-spin"></div>
+            <i class="fas fa-heart text-rose-500 text-3xl absolute animate-ping"></i>
+        </div>
+        <p id="portalText" class="mt-5 font-serif text-amber-300 font-bold text-base tracking-wider">Opening Aisha's Realm...</p>
+    </div>
+
+    <!-- Top Header Navigation Bar -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-rose-500/20 px-4 py-2 flex items-center justify-between shadow-xl">
+        <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-rose-500 to-amber-400 flex items-center justify-center font-bold text-slate-950 text-xs shadow-md">
+                18
+            </div>
+            <div>
+                <h1 class="font-serif font-bold text-rose-300 text-xs md:text-sm leading-tight">Aisha & Nishant ♥</h1>
+                <p class="text-[9px] text-amber-300 font-medium">Jan 1, 2009 ➔ Jan 1, 2027</p>
+            </div>
+        </div>
+
+        <!-- Language Switcher & Sound Controls -->
+        <div class="flex items-center gap-2">
+            <button onclick="toggleLanguage()" class="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/30 px-2.5 py-1 rounded-full text-xs font-bold transition shadow-sm">
+                <i class="fas fa-globe"></i>
+                <span id="langLabel">Hinglish / English 🇮🇳</span>
+            </button>
+
+            <button id="musicToggleBtn" onclick="toggleAmbientMusic()" class="flex items-center gap-1.5 bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-500/40 px-2.5 py-1 rounded-full text-xs font-bold transition">
+                <i id="musicIcon" class="fas fa-music text-rose-400"></i>
+                <span id="musicStatus" class="hidden sm:inline">Lofi Beats</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN APP CONTAINER -->
+    <div class="pt-14 pb-28 min-h-screen flex flex-col justify-between relative z-10 max-w-4xl mx-auto px-4">
+
+        <!-- Progress Indicator Bar -->
+        <div class="w-full bg-slate-900/80 rounded-full h-1.5 mb-3 border border-slate-800 overflow-hidden shadow-inner">
+            <div id="progressBar" class="bg-gradient-to-r from-rose-500 via-amber-400 to-violet-500 h-full w-[8.33%] transition-all duration-500"></div>
+        </div>
+
+        <main id="mainPageContent" class="flex-1 flex flex-col justify-center my-auto">
+
+            <!-- ================= PAGE 1: Grand Entrance & Countdown ================= -->
+            <section id="page-1" class="page-content block page-enter-active">
+                <div class="text-center py-2">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-300 text-[11px] font-bold uppercase tracking-widest mb-2">
+                        ✨ Official 18th Birthday Celebration
+                    </span>
+                    <h1 class="font-serif text-3xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-rose-300 to-pink-400 mb-1">
+                        Happy 18th Birthday, Aisha!
+                    </h1>
+                    <p class="font-romantic text-2xl md:text-4xl text-rose-300 mb-3">Created with endless love by Nishant ♥</p>
+
+                    <!-- Romantic Shayari Card -->
+                    <div class="max-w-md mx-auto shayari-box mb-4 text-left">
+                        <p id="p1-shayari" class="text-amber-200 text-base md:text-lg italic leading-snug">
+                            "18 saal pehle aayi ek pari is jahan me,<br>
+                            Ujala bhar gaya Nishant ke har aasmaan me!<br>
+                            Jan 1, 2009 ko tu janmi thi meri jaan,<br>
+                            Aaj 18th Birthday pe tujhpe kurban meri jaan!"
+                        </p>
+                    </div>
+
+                    <!-- Fireworks Box with Dynamic Countdown -->
+                    <div class="relative w-full h-56 md:h-64 rounded-2xl overflow-hidden glass-card my-2 flex flex-col items-center justify-center border border-amber-500/30 shadow-2xl">
+                        <canvas id="fireworksCanvas" class="absolute inset-0 w-full h-full cursor-pointer"></canvas>
+                        
+                        <div class="relative z-10 text-center px-4 pointer-events-none">
+                            <p id="p1-cd-title" class="text-[10px] md:text-xs uppercase tracking-widest text-amber-300 font-bold mb-2">Countdown To Aisha's Official 18th Birthday (Jan 1, 2027)</p>
+                            <div class="grid grid-cols-4 gap-2 text-center max-w-sm mx-auto">
+                                <div class="bg-slate-900/90 p-2.5 rounded-xl border border-rose-500/30 backdrop-blur-md">
+                                    <span id="cd-days" class="font-serif text-xl md:text-3xl font-bold text-amber-300">00</span>
+                                    <span class="block text-[9px] text-slate-400 uppercase font-semibold">Days</span>
+                                </div>
+                                <div class="bg-slate-900/90 p-2.5 rounded-xl border border-rose-500/30 backdrop-blur-md">
+                                    <span id="cd-hours" class="font-serif text-xl md:text-3xl font-bold text-amber-300">00</span>
+                                    <span class="block text-[9px] text-slate-400 uppercase font-semibold">Hours</span>
+                                </div>
+                                <div class="bg-slate-900/90 p-2.5 rounded-xl border border-rose-500/30 backdrop-blur-md">
+                                    <span id="cd-mins" class="font-serif text-xl md:text-3xl font-bold text-amber-300">00</span>
+                                    <span class="block text-[9px] text-slate-400 uppercase font-semibold">Mins</span>
+                                </div>
+                                <div class="bg-slate-900/90 p-2.5 rounded-xl border border-rose-500/30 backdrop-blur-md">
+                                    <span id="cd-secs" class="font-serif text-xl md:text-3xl font-bold text-amber-300">00</span>
+                                    <span class="block text-[9px] text-slate-400 uppercase font-semibold">Secs</span>
+                                </div>
+                            </div>
+                            <p id="p1-cd-tap" class="text-xs text-rose-200 mt-3 italic font-medium">✨ Tap inside this fireworks box to fire rockets for Aisha! ✨</p>
+                        </div>
+                    </div>
+
+                    <!-- Welcome Note -->
+                    <div class="glass-dark p-4 rounded-2xl text-left max-w-xl mx-auto border border-rose-500/20 shadow-xl mt-3">
+                        <h3 class="font-serif text-sm md:text-base font-bold text-amber-300 mb-1 flex items-center gap-2">
+                            <i class="fas fa-heart text-rose-500"></i> <span id="p1-welcome-head">Nishant's Birthday Welcome to Aisha</span>
+                        </h3>
+                        <p id="p1-welcome-body" class="text-slate-200 text-xs md:text-sm leading-relaxed">
+                            Dearest <strong>Aisha</strong>, born on January 1st, 2009. Today on January 1st, 2027, as you turn 18, I crafted this 12-page interactive universe filled with memories, coupons, love letter stanzas, and interactive games just for you!
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= PAGE 2: Cake & Candle Blow-out ================= -->
+            <section id="page-2" class="page-content hidden">
+                <div class="text-center py-2">
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-300 text-xs font-bold uppercase tracking-wider mb-2">Page 2 • Interactive Cake</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-pink-300">Aisha's 18th Birthday Cake 🎂</h2>
+                    <p id="p2-sub" class="text-slate-300 text-xs mt-1 mb-5">Blow out candles or tap each flame to celebrate Aisha's special day!</p>
+
+                    <div class="flex flex-col items-center justify-center my-2">
+                        <div class="relative flex flex-col items-center">
+                            <!-- Candle Flames Row -->
+                            <div class="flex justify-center gap-4 mb-1 z-20">
+                                <div class="flex flex-col items-center cursor-pointer" onclick="extinguishCandle(1)">
+                                    <div id="flame-1" class="w-4 h-6 bg-gradient-to-t from-amber-500 via-yellow-300 to-white rounded-full animate-bounce shadow-lg shadow-amber-400"></div>
+                                    <div class="w-3 h-10 bg-gradient-to-b from-pink-300 to-pink-500 rounded-t-sm"></div>
+                                </div>
+                                <div class="flex flex-col items-center cursor-pointer" onclick="extinguishCandle(2)">
+                                    <div id="flame-2" class="w-4 h-6 bg-gradient-to-t from-amber-500 via-yellow-300 to-white rounded-full animate-pulse shadow-lg shadow-amber-400"></div>
+                                    <div class="w-3 h-12 bg-gradient-to-b from-yellow-300 to-yellow-500 rounded-t-sm"></div>
+                                </div>
+                                <div class="flex flex-col items-center cursor-pointer" onclick="extinguishCandle(3)">
+                                    <div id="flame-3" class="w-4 h-6 bg-gradient-to-t from-amber-500 via-yellow-300 to-white rounded-full animate-bounce shadow-lg shadow-amber-400"></div>
+                                    <div class="w-3 h-10 bg-gradient-to-b from-purple-300 to-purple-500 rounded-t-sm"></div>
+                                </div>
+                            </div>
+
+                            <!-- Cake Tiers -->
+                            <div class="w-44 h-14 bg-gradient-to-r from-pink-400 via-rose-300 to-pink-400 rounded-t-2xl border-b-4 border-pink-500 flex items-center justify-center shadow-lg">
+                                <span class="text-pink-950 font-serif font-extrabold text-xs">Happy 18th Aisha!</span>
+                            </div>
+                            <div class="w-56 h-16 bg-gradient-to-r from-amber-200 via-pink-300 to-amber-200 border-b-4 border-pink-400 flex items-center justify-center shadow-md">
+                                <span class="text-slate-900 font-casual text-xl font-bold">Jan 1, 2027</span>
+                            </div>
+                            <div class="w-72 h-20 bg-gradient-to-r from-rose-500 via-pink-600 to-rose-500 rounded-b-2xl border-b-8 border-rose-900 flex items-center justify-center shadow-2xl">
+                                <span class="text-white font-serif font-bold tracking-widest text-sm">Nishant ♥ Aisha</span>
+                            </div>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="mt-6 flex gap-3">
+                            <button onclick="blowAllCandles()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-600 text-white font-bold text-xs glow-button flex items-center gap-2">
+                                <i class="fas fa-wind"></i> <span id="p2-btn-blow">Blow Out All Candles 💨</span>
+                            </button>
+                            <button onclick="relightCandles()" class="px-4 py-2.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs border border-slate-700">
+                                <span id="p2-btn-relight">Relight 🔥</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= PAGE 3: Journey Timeline ================= -->
+            <section id="page-3" class="page-content hidden">
+                <div class="text-center py-2">
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">Page 3 • Memory Timeline</span>
+                    <h2 id="p3-title" class="font-serif text-3xl md:text-4xl font-bold text-amber-300">Nishant & Aisha's Journey</h2>
+                    <p id="p3-sub" class="text-slate-300 text-xs mt-1 mb-4">Click memory cards to flip and read Nishant's sweet notes!</p>
+
+                    <!-- Shayari Banner -->
+                    <div class="max-w-md mx-auto shayari-box mb-4 text-left">
+                        <p id="p3-shayari" class="text-amber-200 text-sm md:text-base italic">
+                            "Teri har baat me kuch khas jadoo hai Aisha,<br>
+                            Nishant ke dil par bas tera hi raaj hai Aisha!"
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="perspective-1000 h-52 cursor-pointer" onclick="flipCard(this)">
+                            <div class="card-inner relative w-full h-full duration-700 transform-style-3d shadow-xl rounded-2xl">
+                                <div class="absolute inset-0 bg-slate-900 border border-rose-500/30 rounded-2xl p-4 flex flex-col justify-between backface-hidden">
+                                    <span class="text-[10px] font-bold text-amber-400 uppercase">Chapter 1</span>
+                                    <h3 id="p3-c1-title" class="text-lg font-bold font-serif text-rose-200">The First Spark</h3>
+                                    <div class="text-3xl text-rose-400 text-center"><i class="fas fa-comments"></i></div>
+                                    <p class="text-[10px] text-slate-400 text-center">Tap to flip ↺</p>
+                                </div>
+                                <div class="absolute inset-0 bg-gradient-to-br from-rose-900 to-slate-900 border border-rose-400 rounded-2xl p-4 flex flex-col justify-between rotate-y-180 backface-hidden">
+                                    <p id="p3-c1-text" class="text-xs text-slate-200 italic leading-relaxed">
+                                        "Aisha, pehli baar jab baat hui, tabhi samajh gaya tha ki tu kitni special hai!"
+                                    </p>
+                                    <span class="text-right text-xs font-bold text-amber-300">— Nishant</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="perspective-1000 h-52 cursor-pointer" onclick="flipCard(this)">
+                            <div class="card-inner relative w-full h-full duration-700 transform-style-3d shadow-xl rounded-2xl">
+                                <div class="absolute inset-0 bg-slate-900 border border-rose-500/30 rounded-2xl p-4 flex flex-col justify-between backface-hidden">
+                                    <span class="text-[10px] font-bold text-amber-400 uppercase">Chapter 2</span>
+                                    <h3 id="p3-c2-title" class="text-lg font-bold font-serif text-rose-200">Late Night Calls</h3>
+                                    <div class="text-3xl text-indigo-400 text-center"><i class="fas fa-moon"></i></div>
+                                    <p class="text-[10px] text-slate-400 text-center">Tap to flip ↺</p>
+                                </div>
+                                <div class="absolute inset-0 bg-gradient-to-br from-indigo-900 to-slate-900 border border-indigo-400 rounded-2xl p-4 flex flex-col justify-between rotate-y-180 backface-hidden">
+                                    <p id="p3-c2-text" class="text-xs text-slate-200 italic leading-relaxed">
+                                        "Raat bhar baatein karna aur tumhari pyari hansi sunna mera favorite hai."
+                                    </p>
+                                    <span class="text-right text-xs font-bold text-amber-300">— Nishant</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="perspective-1000 h-52 cursor-pointer" onclick="flipCard(this)">
+                            <div class="card-inner relative w-full h-full duration-700 transform-style-3d shadow-xl rounded-2xl">
+                                <div class="absolute inset-0 bg-slate-900 border border-rose-500/30 rounded-2xl p-4 flex flex-col justify-between backface-hidden">
+                                    <span class="text-[10px] font-bold text-amber-400 uppercase">Chapter 3</span>
+                                    <h3 id="p3-c3-title" class="text-lg font-bold font-serif text-rose-200">Turning 18 Today!</h3>
+                                    <div class="text-3xl text-amber-300 text-center"><i class="fas fa-crown"></i></div>
+                                    <p class="text-[10px] text-slate-400 text-center">Tap to flip ↺</p>
+                                </div>
+                                <div class="absolute inset-0 bg-gradient-to-br from-amber-900 to-slate-900 border border-amber-400 rounded-2xl p-4 flex flex-col justify-between rotate-y-180 backface-hidden">
+                                    <p id="p3-c3-text" class="text-xs text-slate-200 italic leading-relaxed">
+                                        "Happy 18th Birthday Aisha! Aaj tum officially adult ban gayi ho. Love you!"
+                                    </p>
+                                    <span class="text-right text-xs font-bold text-amber-300">— Nishant</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= PAGE 4: 18 Reasons Why I Love Aisha ================= -->
+            <section id="page-4" class="page-content hidden">
+                <div class="text-center py-2">
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-bold uppercase tracking-wider mb-2">Page 4 • 18 Reasons</span>
+                    <h2 id="p4-title" class="font-serif text-3xl md:text-4xl font-bold text-rose-300">18 Reasons Why Nishant Loves Aisha</h2>
+                    <p id="p4-sub" class="text-slate-300 text-xs mt-1 mb-4">Tap each glowing box to reveal why Aisha is so special!</p>
+
+                    <div id="reasonsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= PAGE 5: Love Quiz Arcade ================= -->
+            <section id="page-5" class="page-content hidden">
+                <div class="text-center py-2">
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-300 text-xs font-bold uppercase tracking-wider mb-2">Page 5 • Romantic Quiz</span>
+                    <h2 id="p5-title" class="font-serif text-3xl md:text-4xl font-bold text-violet-300">How Well Do You Know Nishant & Aisha?</h2>
+                    <p id="p5-sub" class="text-slate-300 text-xs mt-1 mb-5">Answer these romantic questions to claim Aisha's Birthday Badge!</p>
+
+                    <div class="max-w-lg mx-auto glass-dark p-6 rounded-2xl border border-violet-500/30 shadow-xl">
+                        <div id="quizContainer">
+                            <div class="flex justify-between items-center mb-3 text-xs font-bold text-violet-300">
+                                <span id="quizQuestionNum">Question 1 of 4</span>
+                                <span id="quizScoreText">Score: 0</span>
+                            </div>
+                            <h3 id="quizQuestion" class="font-serif text-base font-bold text-slate-100 mb-4">Question loading...</h3>
+                            <div id="quizOptions" class="space-y-2.5"></div>
+                        </div>
+
+                        <div id="quizResult" class="hidden text-center py-3">
+                            <div class="w-16 h-16 bg-amber-400/20 rounded-full border-2 border-amber-300 flex items-center justify-center mx-auto mb-3 text-amber-300 text-2xl">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-amber-300 mb-1">Quiz Completed, Queen Aisha!</h3>
+                            <p id="quizFinalScore" class="text-slate-300 text-xs mb-4">You scored 100%!</p>
+                            <button onclick="resetQuiz()" class="px-5 py-2 bg-violet-600 hover:bg-violet-500 text-white rounded-full font-bold text-xs shadow-lg">
+                                Play Again ↺
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= PAGE 6: Polaroid Scrapbook ================= -->
+            <section id="page-6" class="page-content hidden">
+                <div class="text-center py-2">
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-2">Page 6 • Scrapbook</span>
+                    <h2 id="p6-title" class="font-serif text-3xl md:text-4xl font-bold text-emerald-300">Aisha's Polaroid Gallery</h2>
+                    <p id="p6-sub" class="text-slate-300 text-xs mt-1 mb-5">Precious polaroid memories created for Aisha</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 py-2">
+                        <div class="bg-white p-3.5 pb-5 rounded-lg shadow-2xl transform -rotate-2 hover:rotate-0 hover:scale-105 transition duration-300 text-slate-900">
+                            <div class="h-44 bg-rose-100 rounded flex flex-col items-center justify-center border border-slate-200 p-3 text-center">
+                                <i class="fas fa-heart text-4xl text-rose-500 mb-2"></i>
+                                <span class="text-xs font-bold text-rose-800">Aisha's Bright Smile</span>
+                            </div>
+                            <p id="p6-cap1" class="font-handwriting text-xl text-center mt-2 text-slate-800">Pure Joy ✨</p>
+                        </div>
+
+                        <div class="bg-white p-3.5 pb-5 rounded-lg shadow-2xl transform rotate-2 hover:rotate-0 hover:scale-105 transition duration-300 text-slate-900">
+                            <div class="h-44 bg-amber-100 rounded flex flex-col items-center justify-center border border-slate-200 p-3 text-center">
+                                <i class="fas fa-crown text-4xl text-amber-500 mb-2"></i>
+                                <span class="text-xs font-bold text-amber-900">18th Birthday Queen</span>
+                            </div>
+                            <p id="p6-cap2" class="font-handwriting text-xl text-center mt-2 text-slate-800">Jan 1, 2027 🎂</p>
+                        </div>
+
+                        <div class="bg-white p-3.5 pb-5 rounded-lg shadow-2xl transform -rotate-1 hover:rotate-0 hover:scale-105 transition duration-300 text-slate-900">
+                            <div class="h-44 bg-indigo-100 rounded flex flex-col items-center justify-center border border-slate-200 p-3 text-center">
+                                <i class="fas fa-infinity text-4xl text-indigo-500 mb-2"></i>
+                                <span class="text-xs font-bold text-indigo-900">Nishant & Aisha</span>
+                            </div>
+                            <p id="p6-cap3" class="font-handwriting text-xl text-center mt-2 text-slate-800">Together Always ♥</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= PAGE 7: Wax Sealed Love Letter ================= -->
+            <section id="page-7" class="page-content hidden">
+                <div class="text-center py-2">
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">Page 7 • Wax Sealed Letter</span>
+                    <h2 id="p7-title" class="font-serif text-3xl md:text-4xl font-bold text-rose-300">Nishant's Letter to Aisha</h2>
+                    <p id="p7-sub" class="text-slate-300 text-xs mt-1 mb-5">Click to break the wax seal and read Nishant's personal letter</p>
+
+                    <div class="max-w-xl mx-auto">
+                        <div id="envelopeContainer" class="letter-paper rounded-2xl p-6 md:p-8 border-2 border-amber-800/40 text-slate-900 shadow-2xl text-center cursor-pointer transition transform hover:scale-[1.01]" onclick="openLoveLetter()">
+                            
+                            <!-- Unopened Wax Seal -->
+                            <div id="waxSeal" class="py-8 flex flex-col items-center justify-center">
+                                <div class="w-16 h-16 bg-rose-700 rounded-full border-4 border-amber-300 flex items-center justify-center text-amber-200 shadow-xl mb-3 animate-pulse">
+                                    <i class="fas fa-stamp text-2xl"></i>
+                                </div>
+                                <h3 id="p7-seal-head" class="font-serif text-lg font-bold text-amber-950">Sealed for Aisha</h3>
+                                <p id="p7-seal-tap" class="text-xs text-amber-800 mt-1">Tap to break seal & read letter</p>
+                            </div>
+
+                            <!-- Opened Content -->
+                            <div id="letterContent" class="hidden text-center font-serif space-y-4">
+                                <p class="font-bold text-lg text-rose-900 border-b border-amber-900/20 pb-2">Dearest Aisha ♥,</p>
+
+                                <div class="bg-amber-200/60 p-3 rounded-xl border border-amber-800/20 font-romantic text-lg md:text-xl text-rose-950 italic">
+                                    "Khuda se bas ek hi duaa hai meri Aisha,<br>
+                                    Tere har sapne ko haqeeqat banau Nishant ki tarah!"
+                                </div>
+
+                                <div id="letterTextBody" class="text-xs md:text-sm font-romantic text-slate-900 leading-relaxed space-y-3"></div>
+
+                                <div class="pt-4 border-t border-amber-900/20 flex justify-between items-center">
+                                    <span class="font-handwriting text-2xl text-rose-800">Yours Always, Nishant</span>
+                                    <span class="text-xs font-bold text-amber-900">Jan 1, 2027</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= PAGE 8: Birthday Coupons ================= -->
+            <section id="page-8" class="page-content hidden">
+                <div class="text-center py-2">
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-bold uppercase tracking-wider mb-2">Page 8 • VIP Coupons</span>
+                    <h2 id="p8-title" class="font-serif text-3xl md:text-4xl font-bold text-gold-400">Aisha's Birthday Coupon Book</h2>
+                    <p id="p8-sub" class="text-slate-300 text-xs mt-1 mb-5">Redeemable exclusively with Nishant anytime in 2027!</p>
+
+                    <div id="couponsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 max-w-2xl mx-auto">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= PAGE 9: Bucket List ================= -->
+            <section id="page-9" class="page-content hidden">
+                <div class="text-center py-2">
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-bold uppercase tracking-wider mb-2">Page 9 • Dream Bucket List</span>
+                    <h2 id="p9-title" class="font-serif text-3xl md:text-4xl font-bold text-cyan-300">Nishant & Aisha's Future Dreams</h2>
+                    <p id="p9-sub" class="text-slate-300 text-xs mt-1 mb-5">Adventures Nishant promises to accomplish with Aisha!</p>
+
+                    <div class="max-w-lg mx-auto glass-dark p-5 rounded-2xl border border-cyan-500/20 shadow-xl">
+                        <div id="bucketList" class="space-y-2.5"></div>
+
+                        <div class="mt-5 flex gap-2 pt-3 border-t border-slate-800">
+                            <input id="newBucketInput" type="text" placeholder="Add a new dream for Nishant & Aisha..." class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-400">
+                            <button onclick="addBucketItem()" class="px-3.5 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs rounded-xl shadow-lg">
+                                Add Dream
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= PAGE 10: Shooting Star Wishing Well ================= -->
+            <section id="page-10" class="page-content hidden">
+                <div class="text-center py-2">
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-bold uppercase tracking-wider mb-2">Page 10 • Wishing Well</span>
+                    <h2 id="p10-title" class="font-serif text-3xl md:text-4xl font-bold text-indigo-300">Aisha's Wishing Well ✨</h2>
+                    <p id="p10-sub" class="text-slate-300 text-xs mt-1 mb-5">Type an 18th birthday wish to launch a glowing lantern into Aisha's sky!</p>
+
+                    <div class="max-w-md mx-auto glass-dark p-5 rounded-2xl border border-indigo-500/30 shadow-xl text-center">
+                        <div id="lanternDisplay" class="h-36 bg-slate-950 rounded-xl border border-indigo-900/60 flex items-center justify-center relative overflow-hidden mb-4">
+                            <div id="floatingLantern" class="hidden flex-col items-center animate-float">
+                                <div class="w-12 h-16 bg-gradient-to-t from-amber-500 via-orange-400 to-yellow-200 rounded-t-lg shadow-lg shadow-amber-400 flex items-center justify-center text-[10px] text-slate-950 font-bold px-1 text-center">
+                                    ✨ Wish
+                                </div>
+                                <span class="text-[9px] text-amber-300 mt-1 font-semibold">Floating to Aisha's Sky</span>
+                            </div>
+                            <p id="lanternPrompt" class="text-xs text-slate-400 italic">No wish launched yet today...</p>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <input id="wishInput" type="text" placeholder="Make an 18th birthday wish, Aisha..." class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-indigo-400">
+                            <button onclick="launchWishLantern()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-xl shadow-lg">
+                                Launch 🏮
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= PAGE 11: Grand Finale Fireworks ================= -->
+            <section id="page-11" class="page-content hidden">
+                <div class="text-center py-2">
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-bold uppercase tracking-wider mb-2">Page 11 • Celebration Canvas</span>
+                    <h2 class="font-serif text-3xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-rose-300 to-pink-400">
+                        Happy 18th Birthday Aisha! 🎆
+                    </h2>
+                    <p class="font-romantic text-2xl md:text-3xl text-rose-300 mt-1">Always & Forever Yours, Nishant</p>
+
+                    <div class="my-5 glass-dark p-6 rounded-3xl border border-rose-500/30 shadow-2xl max-w-xl mx-auto text-center">
+                        <div class="w-16 h-16 bg-gradient-to-tr from-rose-500 to-amber-400 rounded-full flex items-center justify-center text-slate-950 font-extrabold text-2xl mx-auto mb-3 shadow-xl">
+                            👑
+                        </div>
+                        <h3 id="p11-toast-head" class="font-serif text-xl font-bold text-amber-300 mb-1">A Toast To Aisha's Future!</h3>
+                        <p id="p11-toast-body" class="text-slate-200 text-xs md:text-sm leading-relaxed mb-5">
+                            May your 18th year bring you endless happiness, laughter, success, and accomplishments! Thank you for being the most precious person in Nishant's life!
+                        </p>
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <button onclick="triggerGrandConfetti()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-400 text-slate-950 font-extrabold text-xs glow-button shadow-xl">
+                                Launch Rockets 💥
+                            </button>
+                            <button onclick="switchTab(12)" class="px-5 py-2.5 rounded-full bg-violet-600 hover:bg-violet-500 text-white font-bold text-xs shadow-xl animate-pulse">
+                                Go To Page 12 Finale ✨
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= PAGE 12: ULTIMATE SHOWSTOPPER & "END WEBSITE" BUTTON ================= -->
+            <section id="page-12" class="page-content hidden">
+                <div class="text-center py-2">
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-violet-500/20 border border-violet-400/40 text-amber-300 text-xs font-bold uppercase tracking-widest mb-2 animate-pulse">
+                        🌌 Page 12 • Ultimate Finale
+                    </span>
+                    <h2 id="p12-title" class="font-serif text-2xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-violet-300 to-pink-300">
+                        Aisha's Cosmic Galaxy & Jukebox
+                    </h2>
+                    <p id="p12-sub" class="text-slate-300 text-xs mt-1 mb-3">Tap stars to reveal secret messages from Nishant!</p>
+
+                    <!-- Galaxy Box -->
+                    <div class="relative w-full h-64 md:h-72 rounded-2xl overflow-hidden glass-dark border border-violet-500/40 shadow-2xl flex flex-col items-center justify-between p-3">
+                        <canvas id="galaxyCanvas" class="absolute inset-0 w-full h-full cursor-pointer z-0"></canvas>
+                        
+                        <div class="relative z-10 w-full flex justify-between items-center text-[10px] text-amber-300 font-bold">
+                            <span class="bg-slate-900/80 px-2.5 py-1 rounded-full border border-violet-500/30">
+                                <i class="fas fa-star text-amber-400"></i> Constellation Active
+                            </span>
+                            <button onclick="spawnExtraStars()" class="bg-violet-900/80 hover:bg-violet-800 text-amber-200 px-2.5 py-1 rounded-full border border-amber-400/30 transition">
+                                + Add Galaxy Stars ✨
+                            </button>
+                        </div>
+
+                        <!-- Revealed Note Banner -->
+                        <div id="starSecretBox" class="relative z-10 glass-dark bg-slate-950/90 p-3 rounded-xl border border-amber-400/40 text-center max-w-sm my-auto">
+                            <i class="fas fa-sparkles text-amber-400 text-base mb-1"></i>
+                            <h4 id="starSecretTitle" class="font-serif font-bold text-amber-300 text-xs">Tap any glowing star above!</h4>
+                            <p id="starSecretBody" class="text-slate-200 text-[11px] mt-0.5 italic">Nishant hid secret messages across this galaxy for Aisha.</p>
+                        </div>
+
+                        <!-- Lofi Synthesizer Buttons -->
+                        <div class="relative z-10 w-full flex flex-wrap justify-center gap-1.5 pt-1 border-t border-slate-800/80">
+                            <button onclick="playLofiChord(261.63)" class="px-2.5 py-1 bg-slate-900 hover:bg-violet-900 text-rose-300 text-[10px] rounded-lg border border-rose-500/30">🎵 C</button>
+                            <button onclick="playLofiChord(329.63)" class="px-2.5 py-1 bg-slate-900 hover:bg-violet-900 text-rose-300 text-[10px] rounded-lg border border-rose-500/30">🎵 E</button>
+                            <button onclick="playLofiChord(392.00)" class="px-2.5 py-1 bg-slate-900 hover:bg-violet-900 text-rose-300 text-[10px] rounded-lg border border-rose-500/30">🎵 G</button>
+                            <button onclick="playLofiChord(523.25)" class="px-2.5 py-1 bg-slate-900 hover:bg-violet-900 text-rose-300 text-[10px] rounded-lg border border-rose-500/30">🎵 High C</button>
+                        </div>
+                    </div>
+
+                    <!-- THE GRAND "END WEBSITE" FINISH BUTTON -->
+                    <div class="mt-4 p-4 rounded-2xl glass-dark border-2 border-amber-400/50 text-center shadow-2xl">
+                        <p class="text-xs text-amber-300 font-bold mb-2 uppercase tracking-wider">🎉 Ready for the Grand Finale Toast?</p>
+                        <button onclick="triggerEndWebsiteCelebration()" class="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-amber-400 via-rose-500 to-pink-600 text-slate-950 font-extrabold text-sm glow-button shadow-2xl flex items-center justify-center gap-2">
+                            <i class="fas fa-flag-checkered"></i> Finish & Complete Celebration 🎉
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FLOATING NAVIGATION DOCK -->
+        <nav class="fixed bottom-3 inset-x-4 max-w-lg mx-auto z-40 glass-dark rounded-full p-2 border border-rose-500/40 shadow-2xl flex items-center justify-between gap-2">
+            <!-- Prev Button -->
+            <button id="prevPageBtn" onclick="prevPage()" class="px-3.5 py-2 rounded-full bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow-md transition flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed">
+                <i class="fas fa-chevron-left text-[10px]"></i>
+                <span id="navPrev">Prev</span>
+            </button>
+
+            <!-- Page Counter & Dropdown Jump Menu Trigger -->
+            <div class="relative flex items-center gap-1">
+                <button onclick="togglePageDropdown()" class="px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 font-extrabold text-xs border border-amber-400/30 transition flex items-center gap-1.5">
+                    <span id="pageIndicator">Page 1 of 12</span>
+                    <i class="fas fa-chevron-up text-[10px] text-slate-400"></i>
+                </button>
+
+                <!-- Dropdown Jump Menu -->
+                <div id="pageDropdown" class="hidden absolute bottom-12 left-1/2 -translate-x-1/2 w-64 bg-slate-900 border border-rose-500/40 rounded-2xl shadow-2xl p-2 max-h-64 overflow-y-auto space-y-1 z-50">
+                    <button onclick="switchTab(1)" class="w-full text-left px-3 py-1.5 rounded-xl text-xs hover:bg-rose-600/20 text-slate-200">1. Entrance & Countdown</button>
+                    <button onclick="switchTab(2)" class="w-full text-left px-3 py-1.5 rounded-xl text-xs hover:bg-rose-600/20 text-slate-200">2. Interactive Cake Blow-out</button>
+                    <button onclick="switchTab(3)" class="w-full text-left px-3 py-1.5 rounded-xl text-xs hover:bg-rose-600/20 text-slate-200">3. Memory Journey Timeline</button>
+                    <button onclick="switchTab(4)" class="w-full text-left px-3 py-1.5 rounded-xl text-xs hover:bg-rose-600/20 text-slate-200">4. 18 Reasons Why I Love Aisha</button>
+                    <button onclick="switchTab(5)" class="w-full text-left px-3 py-1.5 rounded-xl text-xs hover:bg-rose-600/20 text-slate-200">5. Romantic Arcade Quiz</button>
+                    <button onclick="switchTab(6)" class="w-full text-left px-3 py-1.5 rounded-xl text-xs hover:bg-rose-600/20 text-slate-200">6. Polaroid Scrapbook</button>
+                    <button onclick="switchTab(7)" class="w-full text-left px-3 py-1.5 rounded-xl text-xs hover:bg-rose-600/20 text-slate-200">7. Wax Sealed Love Letter</button>
+                    <button onclick="switchTab(8)" class="w-full text-left px-3 py-1.5 rounded-xl text-xs hover:bg-rose-600/20 text-slate-200">8. VIP Birthday Coupons</button>
+                    <button onclick="switchTab(9)" class="w-full text-left px-3 py-1.5 rounded-xl text-xs hover:bg-rose-600/20 text-slate-200">9. Couple Dream Bucket List</button>
+                    <button onclick="switchTab(10)" class="w-full text-left px-3 py-1.5 rounded-xl text-xs hover:bg-rose-600/20 text-slate-200">10. Shooting Star Wishing Well</button>
+                    <button onclick="switchTab(11)" class="w-full text-left px-3 py-1.5 rounded-xl text-xs hover:bg-rose-600/20 text-slate-200">11. Celebration Fireworks</button>
+                    <button onclick="switchTab(12)" class="w-full text-left px-3 py-1.5 rounded-xl text-xs hover:bg-violet-600/30 text-amber-300 font-bold">12. Cosmic Galaxy & Finish 🎉</button>
+                </div>
+            </div>
+
+            <!-- Next Button -->
+            <button id="nextPageBtn" onclick="nextPage()" class="px-3.5 py-2 rounded-full bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow-md transition flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed">
+                <span id="navNext">Next</span>
+                <i class="fas fa-chevron-right text-[10px]"></i>
+            </button>
+        </nav>
+    </div>
+
+    <!-- GRAND FINALE "END WEBSITE" CELEBRATION MODAL OVERLAY -->
+    <div id="endWebsiteModal" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-2xl flex flex-col items-center justify-center p-4 overflow-y-auto">
+        <div class="relative glass-dark p-6 md:p-8 rounded-3xl border-2 border-amber-400 text-center max-w-lg w-full shadow-2xl my-auto">
+            <div class="w-20 h-20 bg-gradient-to-tr from-rose-500 via-amber-400 to-pink-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4 shadow-xl animate-bounce">
+                👑
+            </div>
+
+            <h2 class="font-serif text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-rose-300 to-pink-300">
+                Happy 18th Birthday Aisha! 🎉
+            </h2>
+            <p class="font-romantic text-2xl text-rose-300 mt-1">Special Toast from Nishant</p>
+
+            <!-- Final Romantic Hinglish Shayari Box -->
+            <div class="my-4 shayari-box text-left bg-rose-950/60 border-l-4 border-amber-400">
+                <p id="finalShayariText" class="text-amber-200 text-base md:text-lg italic leading-relaxed">
+                    "Aisha, tumhari hansi se aati hai bahaar,<br>
+                    Nishant karta hai tumse behad pyar!<br>
+                    18th Birthday Mubarak ho meri jaan,<br>
+                    Hamesha muskuraati raho yehi hai duaa har baar!"
+                </p>
+            </div>
+
+            <p id="finalMessageText" class="text-slate-200 text-xs md:text-sm leading-relaxed mb-6">
+                Aisha, you have successfully completed all 12 interactive pages! May your 18th year bring you unmeasurable joy, success, and love. You mean the entire world to Nishant!
+            </p>
+
+            <div class="flex flex-col gap-2">
+                <button onclick="triggerGrandConfetti()" class="w-full py-3 rounded-full bg-gradient-to-r from-rose-500 to-amber-400 text-slate-950 font-extrabold text-xs shadow-xl glow-button">
+                    Fire Explosive Fireworks 💥
+                </button>
+                <button onclick="closeEndModal()" class="w-full py-2.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs border border-slate-700">
+                    Re-explore Website ↺
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        /* -------------------------------------------------------------
+           Language Translation Engine (English & Hinglish with Shayari)
+           ------------------------------------------------------------- */
+        let currentLang = 'hi'; // Default Hinglish / English
+
+        const translations = {
+            hi: {
+                langLabel: "Hinglish / English 🇮🇳",
+                p1Shayari: `"18 saal pehle aayi ek pari is jahan me,<br>Ujala bhar gaya Nishant ke har aasmaan me!<br>Jan 1, 2009 ko tu janmi thi meri jaan,<br>Aaj 18th Birthday pe tujhpe kurban meri jaan!"`,
+                welcomeHead: "Nishant's Birthday Welcome to Aisha",
+                welcomeBody: "Dearest Aisha, 1st January 2009 ko aapka janam hua tha. Aaj 1st January 2027 ko aap officially 18 saal ki ho gayi hain! Nishant ne aapke liye ye 12-page interactive website banayi hai. Niche diye gaye buttons se explore karein!",
+                p1CdTitle: "Countdown To Aisha's Official 18th Birthday (Jan 1, 2027)",
+                p1CdTap: "✨ Tap inside this fireworks box to fire rockets for Aisha! ✨",
+                p2Sub: "Blow out candles or tap each flame to celebrate Aisha's special day!",
+                p2Blow: "Blow Out All Candles 💨",
+                p2Relight: "Relight 🔥",
+                p3Title: "Nishant & Aisha's Journey",
+                p3Sub: "Click memory cards to flip and read Nishant's sweet notes!",
+                p3Shayari: `"Teri har baat me kuch khas jadoo hai Aisha,<br>Nishant ke dil par bas tera hi raaj hai Aisha!"`,
+                p3c1Title: "The First Spark",
+                p3c1Text: `"Aisha, pehli baar jab baat hui, tabhi samajh gaya tha ki tu kitni special hai!"`,
+                p3c2Title: "Late Night Calls",
+                p3c2Text: `"Raat bhar baatein karna aur tumhari pyari hansi sunna mera favorite hai."`,
+                p3c3Title: "Turning 18 Today!",
+                p3c3Text: `"Happy 18th Birthday Aisha! Aaj tum officially adult ban gayi ho. Love you!"`,
+                p4Title: "18 Reasons Why Nishant Loves Aisha",
+                p4Sub: "Tap each glowing box to reveal why Aisha is so special!",
+                p5Title: "How Well Do You Know Nishant & Aisha?",
+                p5Sub: "Answer these romantic questions to claim Aisha's Birthday Badge!",
+                p6Title: "Aisha's Polaroid Gallery",
+                p6Sub: "Precious polaroid memories created for Aisha",
+                p7Title: "Nishant's Letter to Aisha",
+                p7Sub: "Click to break the wax seal and read Nishant's personal letter",
+                p7SealHead: "Sealed for Aisha",
+                p7SealTap: "Tap to break seal & read letter",
+                p8Title: "Aisha's Birthday Coupon Book",
+                p8Sub: "Redeemable exclusively with Nishant anytime in 2027!",
+                p9Title: "Nishant & Aisha's Future Dreams",
+                p9Sub: "Adventures Nishant promises to accomplish with Aisha!",
+                p10Title: "Aisha's Wishing Well ✨",
+                p10Sub: "Type an 18th birthday wish to launch a glowing lantern into Aisha's sky!",
+                p11ToastHead: "A Toast To Aisha's Future!",
+                p11ToastBody: "May your 18th year bring you endless happiness, laughter, success, and accomplishments! Thank you for being the most precious person in Nishant's life!",
+                p12Title: "Aisha's Cosmic Galaxy & Jukebox",
+                p12Sub: "Tap stars to reveal secret messages from Nishant!",
+                letterParagraphs: [
+                    "Dearest Aisha,\n1st January 2009 ko is duniya me sabse pyari ladki ne janam liya tha. Aaj 1st January 2027 ko tum officially 18 saal ki ho gayi ho, and Nishant ko tum par bohot proud hai!",
+                    "Hamari late-night baatein, tumhari pyari hansi, aur hamara saath — ye sab Nishant ke dil ke bohot kareeb hain.",
+                    "Aaj jab tum adult ban chuki ho, main vaada karta hu ki hamesha tumhare saath rahunga, tumhare sapno ko support karunga aur tumhe bohot sara pyaar dunga.",
+                    "Happy 18th Birthday, my Queen Aisha!\nMay this year bring you all the happiness in the world!"
+                ],
+                finalShayari: `"Aisha, tumhari hansi se aati hai bahaar,<br>Nishant karta hai tumse behad pyar!<br>18th Birthday Mubarak ho meri jaan,<br>Hamesha muskuraati raho yehi hai duaa har baar!"`,
+                finalMessage: "Aisha, you have successfully explored all 12 interactive pages! May your 18th year bring you unmeasurable joy, success, and love. You mean the entire world to Nishant!"
+            },
+            en: {
+                langLabel: "English 🇬🇧",
+                p1Shayari: `"18 years ago a star was born in the sky,<br>Bringing light into Nishant's life as days go by!<br>Born Jan 1, 2009, my precious dream,<br>Celebrating Aisha's 18th birthday supreme!"`,
+                welcomeHead: "Nishant's Birthday Welcome to Aisha",
+                welcomeBody: "Dearest Aisha, born on January 1st, 2009. Today on January 1st, 2027, as you turn 18, I crafted this 12-page interactive universe filled with memories, coupons, love letter stanzas, and interactive games just for you!",
+                p1CdTitle: "Countdown To Aisha's Official 18th Birthday (Jan 1, 2027)",
+                p1CdTap: "✨ Tap inside this fireworks box to fire rockets for Aisha! ✨",
+                p2Sub: "Blow out candles or tap each flame to celebrate Aisha's special day!",
+                p2Blow: "Blow Out All Candles 💨",
+                p2Relight: "Relight 🔥",
+                p3Title: "Nishant & Aisha's Journey",
+                p3Sub: "Click memory cards to flip and read Nishant's sweet notes!",
+                p3Shayari: `"There is magic in everything you say Aisha,<br>Nishant's heart belongs forever to Aisha!"`,
+                p3c1Title: "The First Spark",
+                p3c1Text: `"Aisha, the moment we first spoke, I knew you were extraordinarily special to me!"`,
+                p3c2Title: "Late Night Calls",
+                p3c2Text: `"Staying up late talking and listening to your sweet laugh is my favorite."`,
+                p3c3Title: "Turning 18 Today!",
+                p3c3Text: `"Happy 18th Birthday Aisha! Today you are officially an adult. Love you!"`,
+                p4Title: "18 Reasons Why Nishant Loves Aisha",
+                p4Sub: "Tap each glowing box to reveal why Aisha is so special!",
+                p5Title: "How Well Do You Know Nishant & Aisha?",
+                p5Sub: "Answer these romantic questions to claim Aisha's Birthday Badge!",
+                p6Title: "Aisha's Polaroid Gallery",
+                p6Sub: "Precious polaroid memories created for Aisha",
+                p7Title: "Nishant's Letter to Aisha",
+                p7Sub: "Click to break the wax seal and read Nishant's personal letter",
+                p7SealHead: "Sealed for Aisha",
+                p7SealTap: "Tap to break seal & read letter",
+                p8Title: "Aisha's Birthday Coupon Book",
+                p8Sub: "Redeemable exclusively with Nishant anytime in 2027!",
+                p9Title: "Nishant & Aisha's Future Dreams",
+                p9Sub: "Adventures Nishant promises to accomplish with Aisha!",
+                p10Title: "Aisha's Wishing Well ✨",
+                p10Sub: "Type an 18th birthday wish to launch a glowing lantern into Aisha's sky!",
+                p11ToastHead: "A Toast To Aisha's Future!",
+                p11ToastBody: "May your 18th year bring you endless happiness, laughter, success, and accomplishments! Thank you for being the most precious person in Nishant's life!",
+                p12Title: "Aisha's Cosmic Galaxy & Jukebox",
+                p12Sub: "Tap stars to reveal secret messages from Nishant!",
+                letterParagraphs: [
+                    "Dearest Aisha,\nOn January 1st, 2009, the world gained someone truly extraordinary. Today, on January 1st, 2027, you officially turn 18, and Nishant couldn't be prouder!",
+                    "From our late-night conversations to our sweetest laughs, every single moment with you holds a special place in my heart.",
+                    "As you step into adulthood today, I promise to always be right by your side — supporting your dreams and making sure you feel loved.",
+                    "Happy 18th Birthday, my queen Aisha!\nMay this year bring you all the love and happiness you deserve!"
+                ],
+                finalShayari: `"Your smile brings spring to my world Aisha,<br>Nishant loves you beyond words Aisha!<br>Happy 18th Birthday my love,<br>May you shine forever like stars above!"`,
+                finalMessage: "Aisha, you have successfully explored all 12 interactive pages! May your 18th year bring you unmeasurable joy, success, and love. You mean the entire world to Nishant!"
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'hi') ? 'en' : 'hi';
+            playPopSound();
+            applyLanguage();
+        }
+
+        function applyLanguage() {
+            const t = translations[currentLang];
+            document.getElementById('langLabel').innerText = t.langLabel;
+            
+            document.getElementById('p1-shayari').innerHTML = t.p1Shayari;
+            document.getElementById('p1-welcome-head').innerText = t.welcomeHead;
+            document.getElementById('p1-welcome-body').innerHTML = t.welcomeBody;
+            document.getElementById('p1-cd-title').innerText = t.p1CdTitle;
+            document.getElementById('p1-cd-tap').innerText = t.p1CdTap;
+
+            document.getElementById('p2-sub').innerText = t.p2Sub;
+            document.getElementById('p2-btn-blow').innerText = t.p2Blow;
+            document.getElementById('p2-btn-relight').innerText = t.p2Relight;
+
+            document.getElementById('p3-title').innerText = t.p3Title;
+            document.getElementById('p3-sub').innerText = t.p3Sub;
+            document.getElementById('p3-shayari').innerHTML = t.p3Shayari;
+            document.getElementById('p3-c1-title').innerText = t.p3c1Title;
+            document.getElementById('p3-c1-text').innerText = t.p3c1Text;
+            document.getElementById('p3-c2-title').innerText = t.p3c2Title;
+            document.getElementById('p3-c2-text').innerText = t.p3c2Text;
+            document.getElementById('p3-c3-title').innerText = t.p3c3Title;
+            document.getElementById('p3-c3-text').innerText = t.p3c3Text;
+
+            document.getElementById('p4-title').innerText = t.p4Title;
+            document.getElementById('p4-sub').innerText = t.p4Sub;
+            document.getElementById('p5-title').innerText = t.p5Title;
+            document.getElementById('p5-sub').innerText = t.p5Sub;
+            document.getElementById('p6-title').innerText = t.p6Title;
+            document.getElementById('p6-sub').innerText = t.p6Sub;
+            document.getElementById('p7-title').innerText = t.p7Title;
+            document.getElementById('p7-sub').innerText = t.p7Sub;
+            document.getElementById('p7-seal-head').innerText = t.p7SealHead;
+            document.getElementById('p7-seal-tap').innerText = t.p7SealTap;
+            document.getElementById('p8-title').innerText = t.p8Title;
+            document.getElementById('p8-sub').innerText = t.p8Sub;
+            document.getElementById('p9-title').innerText = t.p9Title;
+            document.getElementById('p9-sub').innerText = t.p9Sub;
+            document.getElementById('p10-title').innerText = t.p10Title;
+            document.getElementById('p10-sub').innerText = t.p10Sub;
+            document.getElementById('p11-toast-head').innerText = t.p11ToastHead;
+            document.getElementById('p11-toast-body').innerText = t.p11ToastBody;
+            document.getElementById('p12-title').innerText = t.p12Title;
+            document.getElementById('p12-sub').innerText = t.p12Sub;
+
+            document.getElementById('finalShayariText').innerHTML = t.finalShayari;
+            document.getElementById('finalMessageText').innerText = t.finalMessage;
+
+            renderLetterParagraphs();
+            populateReasons();
+        }
+
+        function renderLetterParagraphs() {
+            const container = document.getElementById('letterTextBody');
+            if (!container) return;
+            const paragraphs = translations[currentLang].letterParagraphs;
+            container.innerHTML = '';
+            paragraphs.forEach(p => {
+                const pEl = document.createElement('p');
+                pEl.className = "text-slate-900 leading-relaxed font-romantic text-base md:text-lg text-center";
+                pEl.innerText = p;
+                container.appendChild(pEl);
+            });
+        }
+
+        /* -------------------------------------------------------------
+           Web Audio Synthesizer Engine
+           ------------------------------------------------------------- */
+        let audioCtx = null;
+        let sfxEnabled = true;
+        let musicPlaying = false;
+        let melodyInterval = null;
+
+        function initAudio() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+
+        function playPopSound() {
+            if (!sfxEnabled) return;
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.08);
+            gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.08);
+        }
+
+        function playChimeSound() {
+            if (!sfxEnabled) return;
+            initAudio();
+            [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.07);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime + idx * 0.07);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.07 + 0.25);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + idx * 0.07);
+                osc.stop(audioCtx.currentTime + idx * 0.07 + 0.25);
+            });
+        }
+
+        function playLofiChord(freq) {
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.2);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1.2);
+        }
+
+        function toggleAmbientMusic() {
+            initAudio();
+            const musicStatus = document.getElementById('musicStatus');
+            const musicIcon = document.getElementById('musicIcon');
+
+            if (!musicPlaying) {
+                musicPlaying = true;
+                if (musicStatus) musicStatus.innerText = 'Lofi Playing';
+                if (musicIcon) musicIcon.classList.add('animate-spin');
+                playMelodyLoop();
+            } else {
+                musicPlaying = false;
+                if (musicStatus) musicStatus.innerText = 'Lofi Beats';
+                if (musicIcon) musicIcon.classList.remove('animate-spin');
+                if (melodyInterval) clearInterval(melodyInterval);
+            }
+        }
+
+        function playMelodyLoop() {
+            if (melodyInterval) clearInterval(melodyInterval);
+            const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 392.00];
+            let idx = 0;
+
+            melodyInterval = setInterval(() => {
+                if (!musicPlaying) return;
+                playLofiChord(notes[idx]);
+                idx = (idx + 1) % notes.length;
+            }, 600);
+        }
+
+        /* -------------------------------------------------------------
+           Page Transition Engine (12 Pages)
+           ------------------------------------------------------------- */
+        let currentPage = 1;
+        const totalPages = 12;
+
+        function updateNavigationUI() {
+            document.getElementById('pageIndicator').innerText = `Page ${currentPage} of ${totalPages}`;
+            document.getElementById('progressBar').style.width = `${(currentPage / totalPages) * 100}%`;
+            
+            document.getElementById('prevPageBtn').disabled = (currentPage === 1);
+            document.getElementById('nextPageBtn').disabled = (currentPage === totalPages);
+
+            document.getElementById('pageDropdown').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchTab(pageNum) {
+            if (pageNum < 1 || pageNum > totalPages) return;
+
+            playChimeSound();
+
+            const portal = document.getElementById('portalOverlay');
+            portal.classList.add('active');
+
+            setTimeout(() => {
+                document.querySelectorAll('.page-content').forEach(p => {
+                    p.classList.add('hidden');
+                    p.classList.remove('page-enter-active');
+                });
+
+                currentPage = pageNum;
+                const activePage = document.getElementById(`page-${currentPage}`);
+                if (activePage) {
+                    activePage.classList.remove('hidden');
+                    activePage.classList.add('page-enter-active');
+                }
+
+                updateNavigationUI();
+
+                if (currentPage === 1) initFireworks();
+                if (currentPage === 11) triggerGrandConfetti();
+                if (currentPage === 12) initGalaxyCanvas();
+
+                setTimeout(() => {
+                    portal.classList.remove('active');
+                }, 200);
+            }, 300);
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) switchTab(currentPage + 1);
+        }
+
+        function prevPage() {
+            if (currentPage > 1) switchTab(currentPage - 1);
+        }
+
+        function togglePageDropdown() {
+            playPopSound();
+            document.getElementById('pageDropdown').classList.toggle('hidden');
+        }
+
+        /* -------------------------------------------------------------
+           Page 1: Countdown & Fireworks
+           ------------------------------------------------------------- */
+        function updateCountdown() {
+            const bdayDate = new Date("January 1, 2027 00:00:00").getTime();
+            const now = new Date().getTime();
+            const diff = bdayDate - now;
+            if (diff <= 0) {
+                document.getElementById('cd-days').innerText = '00';
+                document.getElementById('cd-hours').innerText = '00';
+                document.getElementById('cd-mins').innerText = '00';
+                document.getElementById('cd-secs').innerText = '00';
+                return;
+            }
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById('cd-days').innerText = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById('cd-mins').innerText = String(mins).padStart(2, '0');
+            document.getElementById('cd-secs').innerText = String(secs).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        let fwCanvas, fwCtx, fireworks = [];
+        function initFireworks() {
+            fwCanvas = document.getElementById('fireworksCanvas');
+            if (!fwCanvas) return;
+            fwCtx = fwCanvas.getContext('2d');
+            fwCanvas.width = fwCanvas.offsetWidth;
+            fwCanvas.height = fwCanvas.offsetHeight;
+        }
+        function createExplosion(x, y) {
+            playChimeSound();
+            for (let i = 0; i < 25; i++) {
+                fireworks.push({
+                    x: x, y: y,
+                    vx: (Math.random() - 0.5) * 6,
+                    vy: (Math.random() - 0.5) * 6,
+                    alpha: 1,
+                    color: `hsl(${Math.random() * 360}, 100%, 70%)`
+                });
+            }
+        }
+        function renderFireworks() {
+            if (!fwCtx) return;
+            fwCtx.fillStyle = 'rgba(15, 23, 42, 0.25)';
+            fwCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+            fireworks.forEach((p, index) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.alpha -= 0.02;
+                fwCtx.beginPath();
+                fwCtx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+                fwCtx.fillStyle = p.color;
+                fwCtx.globalAlpha = Math.max(0, p.alpha);
+                fwCtx.fill();
+                if (p.alpha <= 0) fireworks.splice(index, 1);
+            });
+            requestAnimationFrame(renderFireworks);
+        }
+        document.getElementById('fireworksCanvas')?.addEventListener('click', (e) => {
+            const rect = fwCanvas.getBoundingClientRect();
+            createExplosion(e.clientX - rect.left, e.clientY - rect.top);
+        });
+
+        /* -------------------------------------------------------------
+           Page 2: Candle Blowing Logic
+           ------------------------------------------------------------- */
+        function extinguishCandle(num) {
+            playPopSound();
+            const flame = document.getElementById(`flame-${num}`);
+            if (flame) flame.style.display = 'none';
+        }
+        function blowAllCandles() {
+            playChimeSound();
+            [1, 2, 3].forEach(i => extinguishCandle(i));
+            confetti({ particleCount: 100, spread: 80, origin: { y: 0.6 } });
+        }
+        function relightCandles() {
+            playPopSound();
+            [1, 2, 3].forEach(i => {
+                const flame = document.getElementById(`flame-${i}`);
+                if (flame) flame.style.display = 'block';
+            });
+        }
+
+        /* -------------------------------------------------------------
+           Page 3 & 4: Card Flip & 18 Reasons
+           ------------------------------------------------------------- */
+        function flipCard(cardEl) {
+            playPopSound();
+            const inner = cardEl.querySelector('.card-inner');
+            inner.classList.toggle('rotate-y-180');
+        }
+        const reasonsAisha = [
+            "Your sweet, infectious smile", "How deeply caring you are", "The way Aisha makes Nishant laugh",
+            "Your sparkling eyes", "Your bright intelligence", "Your endless kindness",
+            "Your cute, silly side", "Your constant support", "Your adorable fashion style",
+            "How safe Nishant feels with you", "Your soft, comforting voice", "Your passionate dreams",
+            "Your cheerful energy", "How Aisha brightens plain days", "Your sweet surprises",
+            "Your inner strength", "How Aisha understands Nishant", "Simply because you are Aisha!"
+        ];
+        function populateReasons() {
+            const grid = document.getElementById('reasonsGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            reasonsAisha.forEach((reason, index) => {
+                const card = document.createElement('div');
+                card.className = "perspective-1000 h-24 cursor-pointer";
+                card.onclick = () => flipCard(card);
+                card.innerHTML = `
+                    <div class="card-inner relative w-full h-full duration-500 transform-style-3d shadow-md rounded-xl">
+                        <div class="absolute inset-0 bg-slate-900 border border-rose-500/30 rounded-xl flex flex-col items-center justify-center p-2 backface-hidden">
+                            <span class="text-rose-400 font-bold text-xs">#${index + 1}</span>
+                            <i class="fas fa-heart text-rose-500 text-[10px] mt-1"></i>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-br from-rose-600 to-pink-700 rounded-xl p-2 flex items-center justify-center text-center rotate-y-180 backface-hidden">
+                            <p class="text-[10px] font-semibold text-white leading-tight">${reason}</p>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        /* -------------------------------------------------------------
+           Page 5: Love Quiz
+           ------------------------------------------------------------- */
+        const quizQuestions = [
+            { q: "Who cares for Aisha the most in the world?", options: ["Nishant ♥", "Also Nishant", "Definitely Nishant"], correct: 0 },
+            { q: "What date is Aisha's official 18th Birthday?", options: ["Dec 31, 2026", "January 1, 2027", "Jan 1, 2009"], correct: 1 },
+            { q: "What year was Aisha born?", options: ["2008", "2009", "2010"], correct: 1 },
+            { q: "How many pages of surprises are on this website?", options: ["5", "12", "100"], correct: 1 }
+        ];
+        let currentQ = 0, quizScore = 0;
+        function renderQuiz() {
+            if (currentQ >= quizQuestions.length) {
+                document.getElementById('quizContainer').classList.add('hidden');
+                document.getElementById('quizResult').classList.remove('hidden');
+                document.getElementById('quizFinalScore').innerText = `Aisha scored ${quizScore} out of ${quizQuestions.length}!`;
+                confetti({ particleCount: 70 });
+                return;
+            }
+            const q = quizQuestions[currentQ];
+            document.getElementById('quizQuestionNum').innerText = `Question ${currentQ + 1} of ${quizQuestions.length}`;
+            document.getElementById('quizScoreText').innerText = `Score: ${quizScore}`;
+            document.getElementById('quizQuestion').innerText = q.q;
+            const opts = document.getElementById('quizOptions');
+            opts.innerHTML = '';
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-2.5 rounded-xl bg-slate-900 hover:bg-violet-950 border border-slate-700 text-xs font-semibold text-slate-200 transition';
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    playPopSound();
+                    if (idx === q.correct) quizScore++;
+                    currentQ++;
+                    renderQuiz();
+                };
+                opts.appendChild(btn);
+            });
+        }
+        function resetQuiz() {
+            currentQ = 0; quizScore = 0;
+            document.getElementById('quizContainer').classList.remove('hidden');
+            document.getElementById('quizResult').classList.add('hidden');
+            renderQuiz();
+        }
+        renderQuiz();
+
+        /* -------------------------------------------------------------
+           Page 7: Love Letter Unseal
+           ------------------------------------------------------------- */
+        function openLoveLetter() {
+            playChimeSound();
+            document.getElementById('waxSeal').classList.add('hidden');
+            document.getElementById('letterContent').classList.remove('hidden');
+            renderLetterParagraphs();
+        }
+
+        /* -------------------------------------------------------------
+           Page 8: Coupon Book Logic (Starts Unredeemed Until Clicked)
+           ------------------------------------------------------------- */
+        const coupons = [
+            { id: 1, title: "One Free Big Hug", desc: "Redeemable anytime with Nishant for a warm tight hug." },
+            { id: 2, title: "Movie Choice Pass", desc: "Aisha picks movie & snacks with zero objections." },
+            { id: 3, title: "Late Night Drive & Treat", desc: "Late night ice cream drive completely on Nishant!" },
+            { id: 4, title: "Win Any Debate Pass", desc: "Instantly win any playful minor debate with Nishant." }
+        ];
+        const redeemedCoupons = new Set();
+
+        function renderCoupons() {
+            const grid = document.getElementById('couponsGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            coupons.forEach(c => {
+                const isRedeemed = redeemedCoupons.has(c.id);
+                const el = document.createElement('div');
+                el.className = `glass-dark p-3.5 rounded-2xl border ${isRedeemed ? 'border-slate-800 opacity-60' : 'border-gold-500/30'} flex flex-col justify-between`;
+                el.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-[10px] font-bold text-gold-400 uppercase">VIP Pass</span>
+                            <i class="fas fa-ticket text-gold-400 text-xs"></i>
+                        </div>
+                        <h4 class="font-serif font-bold text-sm text-slate-100">${c.title}</h4>
+                        <p class="text-xs text-slate-300 mt-1 leading-relaxed">${c.desc}</p>
+                    </div>
+                    <button onclick="redeemCoupon(${c.id}, this)" ${isRedeemed ? 'disabled' : ''} class="mt-3 w-full py-1.5 rounded-xl text-xs font-bold transition ${isRedeemed ? 'bg-slate-800 text-slate-500 cursor-not-allowed' : 'bg-gold-500 hover:bg-gold-400 text-slate-950 shadow-lg'}">
+                        ${isRedeemed ? 'Redeemed ✓' : 'Claim Coupon'}
+                    </button>
+                `;
+                grid.appendChild(el);
+            });
+        }
+        function redeemCoupon(id, btn) {
+            if (redeemedCoupons.has(id)) return;
+            playChimeSound();
+            redeemedCoupons.add(id);
+            btn.innerText = 'Redeemed ✓';
+            btn.disabled = true;
+            btn.className = 'mt-3 w-full py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-500 cursor-not-allowed';
+            btn.closest('.glass-dark').classList.add('opacity-60');
+            confetti({ particleCount: 40 });
+        }
+        renderCoupons();
+
+        /* -------------------------------------------------------------
+           Page 9: Bucket List
+           ------------------------------------------------------------- */
+        const defaultBucket = [
+            "Watch the Northern Lights together",
+            "Late night stargazing road trip",
+            "Cook a fancy 3-course dinner together",
+            "Explore a cozy dream beach resort"
+        ];
+        function renderBucket() {
+            const listEl = document.getElementById('bucketList');
+            if (!listEl) return;
+            const saved = JSON.parse(localStorage.getItem('aisha_bucket')) || defaultBucket;
+            listEl.innerHTML = '';
+            saved.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'flex items-center gap-2.5 bg-slate-900 p-2.5 rounded-xl border border-slate-800 text-xs text-slate-200';
+                div.innerHTML = `
+                    <input type="checkbox" onchange="playPopSound()" class="rounded accent-cyan-400 w-3.5 h-3.5 cursor-pointer">
+                    <span class="flex-1">${item}</span>
+                `;
+                listEl.appendChild(div);
+            });
+        }
+        function addBucketItem() {
+            const input = document.getElementById('newBucketInput');
+            if (!input.value.trim()) return;
+            let saved = JSON.parse(localStorage.getItem('aisha_bucket')) || defaultBucket;
+            saved.push(input.value.trim());
+            localStorage.setItem('aisha_bucket', JSON.stringify(saved));
+            input.value = '';
+            renderBucket();
+            playPopSound();
+        }
+        renderBucket();
+
+        /* -------------------------------------------------------------
+           Page 10: Wish Lantern
+           ------------------------------------------------------------- */
+        function launchWishLantern() {
+            const val = document.getElementById('wishInput').value;
+            if (!val.trim()) return;
+            playChimeSound();
+            document.getElementById('lanternPrompt').classList.add('hidden');
+            const lantern = document.getElementById('floatingLantern');
+            lantern.classList.remove('hidden');
+            lantern.classList.add('flex');
+            document.getElementById('wishInput').value = '';
+            confetti({ particleCount: 50, origin: { y: 0.7 } });
+        }
+
+        /* -------------------------------------------------------------
+           Page 11 & Finale Confetti
+           ------------------------------------------------------------- */
+        function triggerGrandConfetti() {
+            playChimeSound();
+            confetti({ particleCount: 150, spread: 120, origin: { y: 0.5 } });
+        }
+        function triggerEndWebsiteCelebration() {
+            playChimeSound();
+            triggerGrandConfetti();
+            document.getElementById('endWebsiteModal').classList.remove('hidden');
+        }
+        function closeEndModal() {
+            playPopSound();
+            document.getElementById('endWebsiteModal').classList.add('hidden');
+        }
+
+        /* -------------------------------------------------------------
+           Page 12: Cosmic Galaxy Studio
+           ------------------------------------------------------------- */
+        let galaxyCanvas, galaxyCtx, galaxyStars = [];
+        const secretNotes = [
+            "Aisha's laugh is Nishant's favorite sound in the universe! ✨",
+            "January 1, 2027 is officially Aisha's Queen Day! 👑",
+            "Nishant promises to always protect Aisha's beautiful smile! ♥",
+            "Aisha is the brightest star in Nishant's galaxy! 🌌",
+            "Together forever through every adventure! 🚀"
+        ];
+        function initGalaxyCanvas() {
+            galaxyCanvas = document.getElementById('galaxyCanvas');
+            if (!galaxyCanvas) return;
+            galaxyCtx = galaxyCanvas.getContext('2d');
+            galaxyCanvas.width = galaxyCanvas.offsetWidth;
+            galaxyCanvas.height = galaxyCanvas.offsetHeight;
+            galaxyStars = [];
+            for (let i = 0; i < 30; i++) {
+                galaxyStars.push({
+                    x: Math.random() * galaxyCanvas.width,
+                    y: Math.random() * galaxyCanvas.height,
+                    radius: Math.random() * 3 + 2,
+                    note: secretNotes[i % secretNotes.length],
+                    pulse: Math.random() * 0.05 + 0.02,
+                    alpha: Math.random()
+                });
+            }
+            renderGalaxy();
+        }
+        function renderGalaxy() {
+            if (!galaxyCtx) return;
+            galaxyCtx.fillStyle = 'rgba(15, 23, 42, 0.3)';
+            galaxyCtx.fillRect(0, 0, galaxyCanvas.width, galaxyCanvas.height);
+            galaxyStars.forEach((star) => {
+                star.alpha += star.pulse;
+                if (star.alpha > 1 || star.alpha < 0.2) star.pulse = -star.pulse;
+                galaxyCtx.beginPath();
+                galaxyCtx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                galaxyCtx.fillStyle = `rgba(253, 224, 71, ${Math.max(0, star.alpha)})`;
+                galaxyCtx.shadowBlur = 10;
+                galaxyCtx.shadowColor = '#facc15';
+                galaxyCtx.fill();
+            });
+            requestAnimationFrame(renderGalaxy);
+        }
+        function spawnExtraStars() {
+            playChimeSound();
+            for (let i = 0; i < 10; i++) {
+                galaxyStars.push({
+                    x: Math.random() * galaxyCanvas.width,
+                    y: Math.random() * galaxyCanvas.height,
+                    radius: Math.random() * 4 + 2,
+                    note: "Aisha's wish star extra ✨",
+                    pulse: 0.03,
+                    alpha: 1
+                });
+            }
+        }
+        document.getElementById('galaxyCanvas')?.addEventListener('click', (e) => {
+            const rect = galaxyCanvas.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+            galaxyStars.forEach((star) => {
+                const dist = Math.hypot(star.x - mouseX, star.y - mouseY);
+                if (dist < 20) {
+                    playChimeSound();
+                    document.getElementById('starSecretTitle').innerText = "✨ Cosmic Note Unlocked:";
+                    document.getElementById('starSecretBody').innerText = star.note;
+                    confetti({ particleCount: 30, origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight } });
+                }
+            });
+        });
+
+        /* Cursor Heart Trail Effect */
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.92) {
+                const p = document.createElement('div');
+                p.className = 'trail-particle text-rose-400 text-xs';
+                p.style.left = e.clientX + 'px';
+                p.style.top = e.clientY + 'px';
+                p.innerText = '♥';
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 1200);
+            }
+        });
+
+        /* Window OnLoad */
+        window.onload = function() {
+            initFireworks();
+            renderFireworks();
+            applyLanguage();
+            updateNavigationUI();
+        };
+    </script>
+</body>
+</html>
